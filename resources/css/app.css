@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+
+/* Owner-supplied brand colours: keep these values exactly. */
+@theme {
+    --color-brand-navy: #0c2b4e;
+    --color-brand-blue: #1a3d64;
+    --color-brand-teal: #1d546c;
+    --color-brand-light: #f4f4f4;
+    --color-surface: #ffffff;
+    --color-border: #e1e7eb;
+    --color-text-main: #203247;
+    --color-text-muted: #647586;
+
+    --color-student-cream: #fef3e2;
+    --color-student-amber: #f4ae52;
+    --color-student-orange: #d4621a;
+    --color-student-brown: #2a1a0e;
+    --color-student-border: #eadbc8;
+    --color-student-green: #4e8b68;
+
+    --color-parent-navy: #1b365d;
+    --color-parent-blue: #005a9c;
+    --color-parent-sky: #60c1e5;
+    --color-parent-aqua: #a0e0ef;
+    --color-parent-bg: #f3f8fb;
+    --color-parent-text: #24384b;
+    --color-parent-muted: #64798a;
+}
+
+body {
+    @apply bg-brand-light text-text-main;
+    font-family: 'Cairo', system-ui, sans-serif;
+}
+
+html[lang='en'] body {
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-brand-teal);
+    outline-offset: 2px;
+}
+
+header :focus-visible {
+    outline-color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

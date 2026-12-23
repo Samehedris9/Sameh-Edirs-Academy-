@@ -1,0 +1,82 @@
+# Relationships and foreign keys
+
+_Generated from the migrated MySQL 8 schema. Regenerate after any migration change._
+
+| Table | Column(s) | References | On delete |
+|---|---|---|---|
+| assignment_submissions | assignment_id | assignments(id) | RESTRICT |
+| assignment_submissions | graded_by | users(id) | RESTRICT |
+| assignment_submissions | student_profile_id | student_profiles(id) | RESTRICT |
+| assignments | created_by | users(id) | RESTRICT |
+| assignments | curriculum_lesson_id | curriculum_lessons(id) | RESTRICT |
+| assignments | group_id | groups(id) | RESTRICT |
+| assignments | subject_id | subjects(id) | RESTRICT |
+| attendance_corrections | attendance_record_id | attendance_records(id) | RESTRICT |
+| attendance_corrections | corrected_by | users(id) | RESTRICT |
+| attendance_records | classroom_session_id | classroom_sessions(id) | RESTRICT |
+| attendance_records | recorded_by | users(id) | RESTRICT |
+| attendance_records | student_profile_id | student_profiles(id) | RESTRICT |
+| audit_logs | actor_id | users(id) | RESTRICT |
+| classroom_sessions | created_by | users(id) | RESTRICT |
+| classroom_sessions | group_id | groups(id) | RESTRICT |
+| classroom_sessions | schedule_id | schedules(id) | RESTRICT |
+| classroom_sessions | subject_id | subjects(id) | RESTRICT |
+| curriculum_lessons | curriculum_unit_id | curriculum_units(id) | RESTRICT |
+| curriculum_sources | reviewed_by | users(id) | RESTRICT |
+| curriculum_units | curriculum_version_id | curriculum_versions(id) | RESTRICT |
+| curriculum_versions | curriculum_source_id | curriculum_sources(id) | RESTRICT |
+| curriculum_versions | grade_id | grades(id) | RESTRICT |
+| curriculum_versions | published_by | users(id) | RESTRICT |
+| curriculum_versions | subject_id | subjects(id) | RESTRICT |
+| enrollments | group_id | groups(id) | RESTRICT |
+| enrollments | student_profile_id | student_profiles(id) | RESTRICT |
+| exam_answers | exam_attempt_question_id | exam_attempt_questions(id) | RESTRICT |
+| exam_answers | graded_by | users(id) | RESTRICT |
+| exam_attempt_questions | exam_attempt_id | exam_attempts(id) | RESTRICT |
+| exam_attempt_questions | source_question_id | questions(id) | RESTRICT |
+| exam_attempts | exam_id | exams(id) | RESTRICT |
+| exam_attempts | student_profile_id | student_profiles(id) | RESTRICT |
+| exam_questions | exam_id | exams(id) | RESTRICT |
+| exam_questions | question_id | questions(id) | RESTRICT |
+| exam_results | approved_by | users(id) | RESTRICT |
+| exam_results | exam_attempt_id | exam_attempts(id) | RESTRICT |
+| exams | created_by | users(id) | RESTRICT |
+| exams | group_id | groups(id) | RESTRICT |
+| exams | subject_id | subjects(id) | RESTRICT |
+| group_subjects | curriculum_version_id | curriculum_versions(id) | RESTRICT |
+| group_subjects | group_id | groups(id) | RESTRICT |
+| group_subjects | subject_id | subjects(id) | RESTRICT |
+| groups | academic_year_id | academic_years(id) | RESTRICT |
+| groups | grade_id | grades(id) | RESTRICT |
+| groups | program_id | programs(id) | RESTRICT |
+| learning_materials | created_by | users(id) | RESTRICT |
+| learning_materials | curriculum_lesson_id | curriculum_lessons(id) | RESTRICT |
+| learning_materials | group_id | groups(id) | RESTRICT |
+| learning_materials | program_id | programs(id) | RESTRICT |
+| lesson_progress | academic_year_id | academic_years(id) | RESTRICT |
+| lesson_progress | curriculum_lesson_id | curriculum_lessons(id) | RESTRICT |
+| lesson_progress | student_profile_id | student_profiles(id) | RESTRICT |
+| material_files | learning_material_id | learning_materials(id) | RESTRICT |
+| parent_profiles | user_id,account_type | users(id,account_type) | RESTRICT |
+| parent_student | authorized_by | users(id) | RESTRICT |
+| parent_student | parent_profile_id | parent_profiles(id) | RESTRICT |
+| parent_student | student_profile_id | student_profiles(id) | RESTRICT |
+| permission_role | permission_id | permissions(id) | CASCADE |
+| permission_role | role_id | roles(id) | CASCADE |
+| question_options | question_id | questions(id) | CASCADE |
+| questions | created_by | users(id) | RESTRICT |
+| questions | curriculum_lesson_id | curriculum_lessons(id) | RESTRICT |
+| questions | grade_id | grades(id) | RESTRICT |
+| questions | subject_id | subjects(id) | RESTRICT |
+| result_corrections | corrected_by | users(id) | RESTRICT |
+| result_corrections | exam_result_id | exam_results(id) | RESTRICT |
+| role_user | role_id | roles(id) | RESTRICT |
+| role_user | user_id | users(id) | CASCADE |
+| schedules | group_id | groups(id) | RESTRICT |
+| schedules | subject_id | subjects(id) | RESTRICT |
+| student_notes | author_id | users(id) | RESTRICT |
+| student_notes | student_profile_id | student_profiles(id) | RESTRICT |
+| student_profiles | grade_id | grades(id) | RESTRICT |
+| student_profiles | user_id,account_type | users(id,account_type) | RESTRICT |
+| terms | academic_year_id | academic_years(id) | RESTRICT |
+
